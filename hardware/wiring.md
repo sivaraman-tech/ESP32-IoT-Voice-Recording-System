@@ -1,52 +1,33 @@
-# Hardware wiring and pin mapping
+# Hardware wiring reference
 
-The following GPIO assignments come directly from the supplied voice-recorder sketch:
+The tables below follow the GPIO constants and mic.setPins(...) configuration in firmware/voice_recorder/voice_recorder.ino. They document the firmware's intended pin assignment; they do not prove the original physical prototype used these exact connections.
 
-```cpp
-const int SD_CS = 5;
-const int TOUCH_PIN = 27;
-const int MIC_SCK = 26;
-const int MIC_WS = 25;
-const int MIC_SD = 33;
-```
+## Connection table
 
-## TTP223 touch sensor
+| Module | Module pin | ESP32 connection | Interface |
+|---|---|---:|---|
+| TTP223 | VCC | 3V3 | Power |
+| TTP223 | GND | GND | Ground |
+| TTP223 | SIG | GPIO 27 | Digital input |
+| INMP441 | VDD | 3V3 | Power |
+| INMP441 | GND | GND | Ground |
+| INMP441 | SCK / BCLK | GPIO 26 | I2S clock |
+| INMP441 | WS / LRCLK | GPIO 25 | I2S word select |
+| INMP441 | SD | GPIO 33 | I2S data |
+| INMP441 | L/R | GND | Channel select (left) |
+| microSD | CS | GPIO 5 | SPI chip select |
+| microSD | SCK | GPIO 18 | SPI clock |
+| microSD | MISO | GPIO 19 | SPI controller input |
+| microSD | MOSI | GPIO 23 | SPI controller output |
+| microSD | GND | GND | Ground |
+| microSD | VCC | Module-specific | Power |
 
-| TTP223 pin | ESP32 connection |
-|---|---|
-| VCC | 3V3 |
-| GND | GND |
-| SIG | GPIO 27 |
+## Electrical notes
 
-## INMP441 I2S microphone
-
-| INMP441 pin | ESP32 connection |
-|---|---|
-| VDD | 3V3 |
-| GND | GND |
-| SCK / BCLK | GPIO 26 |
-| WS / LRCLK | GPIO 25 |
-| SD | GPIO 33 |
-| L/R | GND (left channel selection in the reference setup) |
-
-## microSD SPI module
-
-The SD test sketch sets CS to GPIO 5 and uses the ESP32 default VSPI pins:
-
-| microSD pin | ESP32 connection |
-|---|---|
-| CS | GPIO 5 |
-| SCK | GPIO 18 |
-| MISO | GPIO 19 |
-| MOSI | GPIO 23 |
-| GND | GND |
-| VCC | According to the specific SD module's voltage requirements |
-
-## Electrical and diagram warnings
-
-- All modules must share common ground.
-- Use 3.3 V for the TTP223 and INMP441 in this reference configuration.
-- Do not assume every microSD breakout accepts 5 V. Inspect its regulator and logic-level circuitry.
-- GPIO 5 is a strapping pin on classic ESP32 variants; check that the module's CS circuitry does not prevent normal boot.
-- The diagrams are reference drawings, not confirmation of the original as-built wiring. Verify the physical board labels and wire endpoints before powering the circuit.
-- The latest user-provided drawing is retained as `latest-user-wiring-reference.png`. Some visual routing/labels in that image appear inconsistent with the firmware mapping; use this text pin table and the code constants as the intended configuration, then verify on hardware.
+- All modules must share a common ground.
+- Power the INMP441 from 3.3 V. Do not connect its VDD to 5 V.
+- TTP223 at 3.3 V keeps its SIG output within ESP32 logic levels.
+- Check the exact microSD breakout board. Some boards accept 5 V because they include a regulator/level shifting; others require 3.3 V. Follow the board markings/datasheet.
+- GPIO 5 is a boot-strapping pin on classic ESP32 variants. Confirm the SD module's CS behaviour does not prevent boot.
+- The latest user-provided diagram is included as latest-user-wiring-reference.jpg for project history. Some labels and wire routing in that image appear inconsistent with the firmware pin definitions and physical ESP32 board pin positions. Use the pin table and firmware constants as the intended configuration, then verify each physical wire before powering the circuit.
+- The clean reference image wiring-diagram.jpg and editable vector file wiring-diagram.svg are included as complementary documentation, not as proof of actual prototype wiring.

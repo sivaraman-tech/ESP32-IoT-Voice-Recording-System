@@ -28,7 +28,7 @@ These are code intentions, not verified test results. Email notification was men
 
 The latest user-provided drawing is also kept for reference:
 
-![Latest user-provided wiring reference](hardware/latest-user-wiring-reference.jpg)
+![Latest user-provided wiring reference](hardware/latest-user-wiring-reference.webp)
 
 **Important:** The user-provided drawing contains ambiguous/misplaced physical pin labels and routing. It is retained as project evidence, not as a verified as-built schematic. Follow the firmware pin table in hardware/wiring.md and validate actual wires and module voltages before powering the circuit.
 
@@ -69,7 +69,7 @@ ESP32-IoT-Voice-Recording-System/
 ├── hardware/
 │   ├── wiring-diagram.jpg
 │   ├── wiring-diagram.svg
-│   ├── latest-user-wiring-reference.jpg
+│   ├── latest-user-wiring-reference.webp
 │   ├── wiring.md
 │   └── components.md
 ├── docs/
@@ -79,19 +79,19 @@ ESP32-IoT-Voice-Recording-System/
 │   ├── test-results.md
 │   └── roadmap.md
 └── images/
-    ├── hardware-prototype.jpg
-    └── sd-card-code.jpg
+    ├── hardware-prototype.webp
+    └── sd-card-code.webp
 ~~~
 
 ## Original project evidence
 
 ### Hardware prototype
 
-![ESP32 hardware prototype](images/hardware-prototype.jpg)
+![ESP32 hardware prototype](images/hardware-prototype.webp)
 
 ### SD-card code photograph
 
-![SD-card code photograph](images/sd-card-code.jpg)
+![SD-card code photograph](images/sd-card-code.webp)
 
 ## Technical notes
 

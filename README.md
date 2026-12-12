@@ -1,107 +1,75 @@
 # ESP32 IoT Voice Recording System
 
-An ESP32-based voice-recorder prototype using a TTP223 touch sensor, INMP441 I2S microphone, and microSD storage. This repository combines the original prototype evidence, SD-card test sketch, reference circuit drawings, and newly written voice-recorder firmware.
+I built this ESP32 hardware project in **March 2026**. It was designed as a touch-activated voice recorder using an ESP32, an I2S microphone, and a microSD card.
 
-> **Project status:** The voice-recorder sketch is newly written and has not been validated on the physical prototype. GPIO assignments document the firmware configuration; physical wiring and end-to-end recording still require verification.
-
-## Intended firmware features
-
-- Touch once to start recording and touch again to stop.
-- Capture mono audio from an INMP441 I2S microphone.
-- Target sample rate: 16 kHz; output: 16-bit mono WAV.
-- Store sequential files (rec001.wav, rec002.wav, ...) on microSD.
-- Automatically stop after a 60-second data limit.
-
-These are code intentions, not verified test results. Email notification was mentioned in the original project description but is not implemented in the supplied firmware.
+> **Code availability:** The original complete project code is not available. The SD-card test sketch in this repository was rebuilt from a partial photograph of the original code. The separate `voice_recorder.ino` sketch is a newly written experimental reference, not the original firmware, and has not been tested on the physical hardware.
 
 ## Hardware
 
-- ESP32 DevKit / ESP32-WROOM-32 (confirm exact board variant)
+- ESP32 DevKit / ESP32-WROOM-32 development board
 - TTP223 touch sensor
 - INMP441 I2S microphone
-- microSD SPI module and card
-- Breadboard, jumper wires, USB cable
+- microSD SPI module and microSD card
+- Breadboard and jumper wires
 
-### Circuit wiring
+## Board wiring
 
-![ESP32 wiring diagram](hardware/wiring-diagram.svg)
+![ESP32 board wiring diagram](hardware/board-wiring.png)
 
-The latest user-provided drawing is also kept for reference:
+The wiring diagram shows the intended firmware pin mapping. Check the actual module pinout and supply-voltage requirements before powering the circuit.
 
-![Latest user-provided wiring reference](hardware/latest-user-wiring-reference.webp)
+| Module | Signal | ESP32 |
+|---|---|---:|
+| TTP223 | VCC | 3V3 |
+| TTP223 | GND | GND |
+| TTP223 | SIG | GPIO 27 |
+| INMP441 | VDD | 3V3 |
+| INMP441 | GND | GND |
+| INMP441 | SCK / BCLK | GPIO 26 |
+| INMP441 | WS / LRCLK | GPIO 25 |
+| INMP441 | SD | GPIO 33 |
+| INMP441 | L/R | GND |
+| microSD | CS | GPIO 5 |
+| microSD | SCK | GPIO 18 |
+| microSD | MISO | GPIO 19 |
+| microSD | MOSI | GPIO 23 |
+| microSD | GND | GND |
+| microSD | VCC | According to module rating |
 
-**Important:** The user-provided drawing contains ambiguous/misplaced physical pin labels and routing. It is retained as project evidence, not as a verified as-built schematic. Follow the firmware pin table in hardware/wiring.md and validate actual wires and module voltages before powering the circuit.
+All modules must share common ground. Power the INMP441 and TTP223 from 3.3 V. Check the microSD breakout's regulator and input rating; not every module accepts 5 V.
 
 ## Firmware
 
-| Sketch | Purpose | Status |
-|---|---|---|
-| firmware/voice_recorder/voice_recorder.ino | Touch-controlled I2S audio capture to WAV on microSD | Newly supplied; untested |
-| firmware/sd_card_test/sd_card_test.ino | SD-card initialization and text-file read/write test | Preserved from the supplied project archive |
+### SD-card test
 
-### Requirements
+`firmware/sd_card_test/sd_card_test.ino` checks whether the SD card mounts, reports its size, writes `Hello from ESP32!` to `/test.txt`, checks for a write failure, and reads the file back to the Serial Monitor.
 
-- Arduino IDE
-- esp32 by Espressif Systems Arduino board package 3.x, as specified in the voice-recorder sketch comment
-- ESP32 board selected with the correct serial port
-- microSD card formatted with a filesystem supported by the ESP32 SD library
+The sketch was rebuilt from the partial original code photograph. It is not the missing complete voice-recorder firmware.
 
-### Upload steps
+### Experimental voice-recorder sketch
 
-1. Check the physical connections against hardware/wiring.md.
-2. Open firmware/voice_recorder/voice_recorder.ino.
-3. Install/select the required Espressif ESP32 board package and board.
-4. Upload the sketch.
-5. Open Serial Monitor at 115200 baud.
-6. If initialization succeeds, the sketch prints Ready. Touch to record.
-7. Test a short recording, remove the card safely, and verify the WAV file plays before treating the feature as complete.
+`firmware/voice_recorder/voice_recorder.ino` is a newly written, untested reference sketch for touch-controlled INMP441 recording to WAV on microSD. It is provided separately and should not be mistaken for the original March 2026 source code.
 
-## Repository structure
+The original project description also mentioned an email alert when recording starts. Email notification is not implemented in the sketches currently available in this repository.
 
-~~~text
-ESP32-IoT-Voice-Recording-System/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── firmware/
-│   ├── voice_recorder/voice_recorder.ino
-│   └── sd_card_test/sd_card_test.ino
-├── hardware/
-│   ├── wiring-diagram.svg
-│   ├── latest-user-wiring-reference.webp
-│   ├── wiring.md
-│   └── components.md
-├── docs/
-│   ├── architecture.md
-│   ├── development-status.md
-│   ├── requirements.md
-│   ├── test-results.md
-│   └── roadmap.md
-└── images/
-    ├── hardware-prototype.webp
-    └── sd-card-code.webp
-~~~
+## Run the SD-card test
 
-## Original project evidence
+1. Install Arduino IDE and the **esp32 by Espressif Systems** board package.
+2. Format the microSD card as FAT32.
+3. Open `firmware/sd_card_test/sd_card_test.ino`.
+4. Select the correct ESP32 board and serial port.
+5. Upload the sketch.
+6. Open Serial Monitor at **115200 baud**.
+
+## Project photographs
 
 ### Hardware prototype
 
-![ESP32 hardware prototype](images/hardware-prototype.webp)
+![ESP32 hardware prototype](images/hardware-prototype.jpg)
 
-### SD-card code photograph
+### Original partial SD-card code photograph
 
-![SD-card code photograph](images/sd-card-code.webp)
-
-## Technical notes
-
-- SD-card SPI: CS 5, SCK 18, MISO 19, MOSI 23.
-- INMP441 I2S: BCLK/SCK 26, WS/LRCLK 25, data-in 33.
-- TTP223 signal: GPIO 27.
-- INMP441 VDD: 3.3 V; all modules share ground.
-- microSD module VCC is board-specific. Check the actual breakout module's input rating.
-- Review WAV header rewriting and I2S API behaviour on the installed ESP32 core before relying on generated recordings.
-
-See docs/development-status.md, docs/test-results.md, and docs/roadmap.md for validation work.
+![Original SD-card code photograph](images/sd-card-code.jpg)
 
 ## Original project post
 

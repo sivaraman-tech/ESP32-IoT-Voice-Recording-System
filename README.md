@@ -1,48 +1,64 @@
 # ESP32 IoT Voice Recording System
 
-An ESP32-based embedded/IoT project combining touch input, I2S audio capture, and microSD storage. The repository includes the supplied prototype photographs, a reference wiring diagram, an SD-card interface test, and a newly written voice-recorder sketch.
+An ESP32-based voice-recorder prototype using a TTP223 touch sensor, INMP441 I2S microphone, and microSD storage. This repository combines the original prototype evidence, SD-card test sketch, reference circuit drawings, and newly written voice-recorder firmware.
 
-> **Implementation status:** The voice-recorder sketch is newly written and has not been validated on the physical prototype. The SD-card test sketch is preserved from the supplied project archive. Treat the wiring diagrams as references until every connection is checked on the actual board.
+> **Project status:** The voice-recorder sketch is newly written and has not been validated on the physical prototype. GPIO assignments document the firmware configuration; physical wiring and end-to-end recording still require verification.
 
-## Project overview
+## Intended firmware features
 
-The intended workflow is:
-1. A TTP223 touch sensor triggers recording.
-2. An INMP441 I2S microphone supplies audio to the ESP32.
-3. The ESP32 writes mono WAV audio to a microSD card over SPI.
-4. A second touch stops recording; a 60-second limit is configured as a safety cap.
+- Touch once to start recording and touch again to stop.
+- Capture mono audio from an INMP441 I2S microphone.
+- Target sample rate: 16 kHz; output: 16-bit mono WAV.
+- Store sequential files (rec001.wav, rec002.wav, ...) on microSD.
+- Automatically stop after a 60-second data limit.
 
-The earlier project description also mentioned an email notification. Email notification is **not implemented** in the currently included voice-recorder sketch.
+These are code intentions, not verified test results. Email notification was mentioned in the original project description but is not implemented in the supplied firmware.
 
-## Reference hardware
+## Hardware
 
-- ESP32 DevKit / ESP32-WROOM-32 development board
+- ESP32 DevKit / ESP32-WROOM-32 (confirm exact board variant)
 - TTP223 touch sensor
 - INMP441 I2S microphone
-- microSD SPI module and microSD card
-- Breadboard, jumper wires, USB power/programming cable
+- microSD SPI module and card
+- Breadboard, jumper wires, USB cable
 
-See [hardware/components.md](hardware/components.md), [hardware/wiring.md](hardware/wiring.md), and the diagrams under `hardware/`.
+### Circuit wiring
 
-## Reference pin mapping
+![ESP32 wiring diagram](hardware/wiring-diagram.jpg)
 
-| Device | Signal | ESP32 |
-|---|---|---:|
-| TTP223 | SIG | GPIO 27 |
-| INMP441 | SCK / BCLK | GPIO 26 |
-| INMP441 | WS / LRCLK | GPIO 25 |
-| INMP441 | SD | GPIO 33 |
-| INMP441 | L/R | GND |
-| microSD | CS | GPIO 5 |
-| microSD | SCK | GPIO 18 |
-| microSD | MISO | GPIO 19 |
-| microSD | MOSI | GPIO 23 |
+The latest user-provided drawing is also kept for reference:
 
-Power the TTP223 and INMP441 from 3.3 V. microSD module supply requirements vary by board; check whether the specific module includes a regulator/level shifting before choosing 5 V or 3.3 V. All modules must share ground.
+![Latest user-provided wiring reference](hardware/latest-user-wiring-reference.jpg)
 
-## Repository layout
+**Important:** The user-provided drawing contains ambiguous/misplaced physical pin labels and routing. It is retained as project evidence, not as a verified as-built schematic. Follow the firmware pin table in hardware/wiring.md and validate actual wires and module voltages before powering the circuit.
 
-```text
+## Firmware
+
+| Sketch | Purpose | Status |
+|---|---|---|
+| firmware/voice_recorder/voice_recorder.ino | Touch-controlled I2S audio capture to WAV on microSD | Newly supplied; untested |
+| firmware/sd_card_test/sd_card_test.ino | SD-card initialization and text-file read/write test | Preserved from the supplied project archive |
+
+### Requirements
+
+- Arduino IDE
+- esp32 by Espressif Systems Arduino board package 3.x, as specified in the voice-recorder sketch comment
+- ESP32 board selected with the correct serial port
+- microSD card formatted with a filesystem supported by the ESP32 SD library
+
+### Upload steps
+
+1. Check the physical connections against hardware/wiring.md.
+2. Open firmware/voice_recorder/voice_recorder.ino.
+3. Install/select the required Espressif ESP32 board package and board.
+4. Upload the sketch.
+5. Open Serial Monitor at 115200 baud.
+6. If initialization succeeds, the sketch prints Ready. Touch to record.
+7. Test a short recording, remove the card safely, and verify the WAV file plays before treating the feature as complete.
+
+## Repository structure
+
+~~~text
 ESP32-IoT-Voice-Recording-System/
 ├── README.md
 ├── LICENSE
@@ -51,57 +67,47 @@ ESP32-IoT-Voice-Recording-System/
 │   ├── voice_recorder/voice_recorder.ino
 │   └── sd_card_test/sd_card_test.ino
 ├── hardware/
-│   ├── wiring-diagram.png
+│   ├── wiring-diagram.jpg
 │   ├── wiring-diagram.svg
-│   ├── latest-user-wiring-reference.png
+│   ├── latest-user-wiring-reference.jpg
 │   ├── wiring.md
 │   └── components.md
 ├── docs/
 │   ├── architecture.md
-│   └── development-status.md
+│   ├── development-status.md
+│   ├── requirements.md
+│   ├── test-results.md
+│   └── roadmap.md
 └── images/
     ├── hardware-prototype.jpg
     └── sd-card-code.jpg
-```
+~~~
 
-## Firmware
+## Original project evidence
 
-### Voice recorder
+### Hardware prototype
 
-Open `firmware/voice_recorder/voice_recorder.ino` in Arduino IDE. It uses the Arduino-ESP32 3.x `ESP_I2S` API, Arduino `SD` library, and `SPI`.
+![ESP32 hardware prototype](images/hardware-prototype.jpg)
 
-Expected intended behaviour: touch to start, touch again to stop, write a WAV file, automatically stop after up to 60 seconds.
+### SD-card code photograph
 
-**Not yet hardware-tested.** Validate compilation against the exact ESP32 board package, I2S microphone channel/slot selection, sample amplitude, SD write behaviour, WAV header finalization, and audio playback before claiming it works.
+![SD-card code photograph](images/sd-card-code.jpg)
 
-### SD-card test
+## Technical notes
 
-`firmware/sd_card_test/sd_card_test.ino` mounts the SD card, checks card detection, reports capacity, writes `/test.txt`, then reads it back to Serial Monitor. Its configured SPI pins are CS 5, SCK 18, MISO 19, MOSI 23.
+- SD-card SPI: CS 5, SCK 18, MISO 19, MOSI 23.
+- INMP441 I2S: BCLK/SCK 26, WS/LRCLK 25, data-in 33.
+- TTP223 signal: GPIO 27.
+- INMP441 VDD: 3.3 V; all modules share ground.
+- microSD module VCC is board-specific. Check the actual breakout module's input rating.
+- Review WAV header rewriting and I2S API behaviour on the installed ESP32 core before relying on generated recordings.
 
-## Circuit diagrams and photographs
-
-The reference diagrams are not proof of the exact original physical wiring. In particular, use the GPIO table and firmware pin definitions as the intended configuration, then verify each physical wire and the exact module voltage requirements.
-
-## Project evidence
-
-The photographs in `images/` are the surviving prototype and code evidence supplied for this repository. Some component labels and individual wire endpoints cannot be confidently identified from the photos.
-
-## Known limitations / next steps
-
-- Compile and run both sketches on the actual ESP32.
-- Verify the physical pin-to-pin wiring and module supply voltages.
-- Check I2S channel selection and audio quality.
-- Verify that WAV header updates overwrite the first 44 bytes instead of appending.
-- Play back the generated WAV file and check its duration and integrity.
-- Add actual Serial Monitor output and a short demonstration video after testing.
-- Implement email notification only if it is still a required feature; it is not present in the current firmware.
-
-See [docs/development-status.md](docs/development-status.md) for the validation checklist.
+See docs/development-status.md, docs/test-results.md, and docs/roadmap.md for validation work.
 
 ## Original project post
 
-[View the original LinkedIn project post](https://www.linkedin.com/posts/sivaraman-mr-649084374_iot-esp32-embeddedsystems-activity-7446094141111025664-l4VQ)
+[View the LinkedIn project post](https://www.linkedin.com/posts/sivaraman-mr-649084374_iot-esp32-embeddedsystems-activity-7446094141111025664-l4VQ)
 
 ## Author
 
-SivaRaman MR
+**SivaRaman MR**

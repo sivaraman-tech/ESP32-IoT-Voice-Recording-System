@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<rect width="1200" height="720" fill="#fff"/>
+<text x="600" y="52" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold">ESP32 Voice Recording System — Reference Pin Map</text>
+<rect x="465" y="150" width="270" height="420" rx="18" fill="#eef2f7" stroke="#334155" stroke-width="3"/>
+<text x="600" y="185" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold">ESP32 DevKit</text>
+<text x="600" y="218" text-anchor="middle" font-family="Arial" font-size="16">ESP32-WROOM-32</text>
+<rect x="60" y="165" width="280" height="130" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="200" y="195" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold">TTP223 Touch Sensor</text>
+<text x="85" y="235" font-family="Arial" font-size="17">VCC → 3V3</text><text x="85" y="263" font-family="Arial" font-size="17">GND → GND</text><text x="85" y="287" font-family="Arial" font-size="17">SIG → GPIO 27</text>
+<rect x="60" y="370" width="280" height="220" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="200" y="405" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold">INMP441 I2S</text>
+<text x="85" y="450" font-family="Arial" font-size="17">VDD → 3V3</text><text x="85" y="480" font-family="Arial" font-size="17">GND → GND</text><text x="85" y="510" font-family="Arial" font-size="17">SCK/BCLK → GPIO 26</text><text x="85" y="540" font-family="Arial" font-size="17">WS/LRCLK → GPIO 25</text><text x="85" y="570" font-family="Arial" font-size="17">SD → GPIO 33; L/R → GND</text>
+<rect x="860" y="250" width="280" height="230" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="1000" y="290" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold">microSD SPI</text>
+<text x="885" y="340" font-family="Arial" font-size="18">CS → GPIO 5</text><text x="885" y="375" font-family="Arial" font-size="18">SCK → GPIO 18</text><text x="885" y="410" font-family="Arial" font-size="18">MISO → GPIO 19</text><text x="885" y="445" font-family="Arial" font-size="18">MOSI → GPIO 23</text>
+<text x="600" y="300" text-anchor="middle" font-family="Arial" font-size="18">GPIO 27 · GPIO 26 · GPIO 25 · GPIO 33</text>
+<text x="600" y="345" text-anchor="middle" font-family="Arial" font-size="18">GPIO 5 · GPIO 18 · GPIO 19 · GPIO 23</text>
+<text x="600" y="430" text-anchor="middle" font-family="Arial" font-size="17">Shared GND</text>
+<text x="600" y="620" text-anchor="middle" font-family="Arial" font-size="16" fill="#b45309">Reference pin map — verify actual module wiring and supply requirements before power-up.</text>
+<text x="600" y="655" text-anchor="middle" font-family="Arial" font-size="15" fill="#475569">GPIO assignments follow the supplied Arduino sketches.</text>
+</svg>

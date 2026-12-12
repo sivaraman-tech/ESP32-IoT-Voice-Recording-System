@@ -1,0 +1,17 @@
+# Arduino / PlatformIO build output
+build/
+.pio/
+*.elf
+*.hex
+*.bin
+
+# Local credentials and secrets
+secrets.h
+credentials.h
+.env
+.env.*
+
+# IDE and OS files
+.vscode/
+.DS_Store
+Thumbs.db

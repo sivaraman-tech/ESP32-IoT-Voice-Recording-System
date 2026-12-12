@@ -30,4 +30,4 @@ The tables below follow the GPIO constants and mic.setPins(...) configuration in
 - Check the exact microSD breakout board. Some boards accept 5 V because they include a regulator/level shifting; others require 3.3 V. Follow the board markings/datasheet.
 - GPIO 5 is a boot-strapping pin on classic ESP32 variants. Confirm the SD module's CS behaviour does not prevent boot.
 - The latest user-provided diagram is included as latest-user-wiring-reference.jpg for project history. Some labels and wire routing in that image appear inconsistent with the firmware pin definitions and physical ESP32 board pin positions. Use the pin table and firmware constants as the intended configuration, then verify each physical wire before powering the circuit.
-- The clean reference image wiring-diagram.jpg and editable vector file wiring-diagram.svg are included as complementary documentation, not as proof of actual prototype wiring.
+- The clean reference image wiring-diagram.svg and editable vector file wiring-diagram.svg are included as complementary documentation, not as proof of actual prototype wiring.

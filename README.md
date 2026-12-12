@@ -67,7 +67,6 @@ ESP32-IoT-Voice-Recording-System/
 │   ├── voice_recorder/voice_recorder.ino
 │   └── sd_card_test/sd_card_test.ino
 ├── hardware/
-│   ├── wiring-diagram.jpg
 │   ├── wiring-diagram.svg
 │   ├── latest-user-wiring-reference.webp
 │   ├── wiring.md

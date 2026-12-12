@@ -24,7 +24,7 @@ These are code intentions, not verified test results. Email notification was men
 
 ### Circuit wiring
 
-![ESP32 wiring diagram](hardware/wiring-diagram.jpg)
+![ESP32 wiring diagram](hardware/wiring-diagram.svg)
 
 The latest user-provided drawing is also kept for reference:
 

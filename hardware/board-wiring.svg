@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="756" viewBox="0 0 1344 756" role="img" aria-labelledby="title desc">
+  <title id="title">ESP32 Voice Recording System - Circuit Wiring Diagram</title>
+  <desc id="desc">ESP32 DevKit connected to an INMP441 I2S microphone, microSD SPI module, and TTP223 touch sensor.</desc>
+  <rect width="1344" height="756" fill="#ffffff"/>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #111820; }
+    .heading { font-size: 33px; font-weight: 700; }
+    .subtitle { font-size: 20px; }
+    .module-title { font-size: 21px; font-weight: 700; }
+    .pin { font-size: 17px; }
+    .note { font-size: 15px; }
+    .small { font-size: 14px; }
+    .board { fill: #eef3f7; stroke: #34424d; stroke-width: 2.4; }
+    .wire { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .vcc { stroke: #c23e3e; } .gnd { stroke: #080808; }
+    .clock { stroke: #dfb62b; } .data { stroke: #3476ac; } .signal { stroke: #3c9560; }
+    .dot-vcc { fill: #c23e3e; } .dot-gnd { fill: #080808; }
+    .dot-clock { fill: #dfb62b; } .dot-data { fill: #3476ac; } .dot-signal { fill: #3c9560; }
+  </style>
+
+  <text x="672" y="65" text-anchor="middle" class="heading">ESP32 VOICE RECORDING SYSTEM - CIRCUIT WIRING DIAGRAM</text>
+  <text x="672" y="98" text-anchor="middle" class="subtitle">ESP32 DevKitC + INMP441 I2S Microphone + MicroSD Card (SPI) + TTP223 Touch Sensor</text>
+
+  <!-- TTP223 touch sensor -->
+  <text x="108" y="168" class="module-title">TTP223 Touch Sensor</text>
+  <rect x="118" y="180" width="181" height="122" rx="12" class="board"/>
+  <text x="273" y="209" text-anchor="end" class="pin">VCC</text>
+  <text x="273" y="248" text-anchor="end" class="pin">GND</text>
+  <text x="273" y="288" text-anchor="end" class="pin">SIG</text>
+
+  <!-- INMP441 microphone -->
+  <text x="108" y="366" class="module-title">INMP441 Microphone</text>
+  <rect x="118" y="378" width="181" height="240" rx="12" class="board"/>
+  <text x="273" y="407" text-anchor="end" class="pin">VDD</text>
+  <text x="273" y="446" text-anchor="end" class="pin">GND</text>
+  <text x="273" y="485" text-anchor="end" class="pin">SCK</text>
+  <text x="273" y="524" text-anchor="end" class="pin">WS</text>
+  <text x="273" y="563" text-anchor="end" class="pin">SD</text>
+  <text x="273" y="602" text-anchor="end" class="pin">L/R</text>
+
+  <!-- ESP32 board -->
+  <text x="672" y="154" text-anchor="middle" class="module-title">ESP32 DevKit</text>
+  <rect x="543" y="168" width="258" height="472" rx="13" class="board"/>
+  <text x="672" y="202" text-anchor="middle" class="pin">NodeMCU ESP32-WROOM-32</text>
+  <text x="672" y="223" text-anchor="middle" class="pin">form factor / development board</text>
+
+  <!-- Left-side ESP32 pin labels -->
+  <text x="565" y="271" class="pin">3V3</text>
+  <text x="565" y="310" class="pin">GND</text>
+  <text x="565" y="349" class="pin">GPIO 27</text>
+  <text x="565" y="405" class="pin">3V3</text>
+  <text x="565" y="444" class="pin">GND</text>
+  <text x="565" y="483" class="pin">GPIO 26</text>
+  <text x="565" y="522" class="pin">GPIO 25</text>
+  <text x="565" y="561" class="pin">GPIO 33</text>
+  <text x="565" y="600" class="pin">GND</text>
+
+  <!-- Right-side ESP32 pin labels -->
+  <text x="780" y="290" text-anchor="end" class="pin">VIN (5V)*</text>
+  <text x="780" y="329" text-anchor="end" class="pin">GND</text>
+  <text x="780" y="368" text-anchor="end" class="pin">GPIO 5</text>
+  <text x="780" y="407" text-anchor="end" class="pin">GPIO 18</text>
+  <text x="780" y="446" text-anchor="end" class="pin">GPIO 19</text>
+  <text x="780" y="485" text-anchor="end" class="pin">GPIO 23</text>
+
+  <!-- microSD card module -->
+  <text x="1136" y="245" text-anchor="middle" class="module-title">Micro SD Card Module</text>
+  <rect x="1045" y="257" width="181" height="248" rx="12" class="board"/>
+  <text x="1060" y="290" class="pin">VCC</text>
+  <text x="1060" y="329" class="pin">GND</text>
+  <text x="1060" y="368" class="pin">CS</text>
+  <text x="1060" y="407" class="pin">SCK</text>
+  <text x="1060" y="446" class="pin">MISO</text>
+  <text x="1060" y="485" class="pin">MOSI</text>
+
+  <!-- TTP223 wiring -->
+  <path d="M299 201 H480 V264 H543" class="wire vcc"/>
+  <path d="M299 240 H442 V303 H543" class="wire gnd"/>
+  <path d="M299 280 H404 V342 H543" class="wire signal"/>
+
+  <!-- INMP441 wiring -->
+  <path d="M299 400 H543" class="wire vcc"/>
+  <path d="M299 439 H543" class="wire gnd"/>
+  <path d="M299 478 H543" class="wire clock"/>
+  <path d="M299 517 H543" class="wire clock"/>
+  <path d="M299 556 H543" class="wire data"/>
+  <path d="M299 595 H543" class="wire gnd"/>
+
+  <!-- microSD SPI wiring -->
+  <path d="M801 283 H1045" class="wire vcc"/>
+  <path d="M801 322 H1045" class="wire gnd"/>
+  <path d="M801 361 H1045" class="wire signal"/>
+  <path d="M801 400 H1045" class="wire clock"/>
+  <path d="M801 439 H1045" class="wire data"/>
+  <path d="M801 478 H1045" class="wire data"/>
+
+  <!-- Connection dots -->
+  <g>
+    <circle cx="299" cy="201" r="7" class="dot-vcc"/><circle cx="543" cy="264" r="7" class="dot-vcc"/>
+    <circle cx="299" cy="240" r="7" class="dot-gnd"/><circle cx="543" cy="303" r="7" class="dot-gnd"/>
+    <circle cx="299" cy="280" r="7" class="dot-signal"/><circle cx="543" cy="342" r="7" class="dot-signal"/>
+    <circle cx="299" cy="400" r="7" class="dot-vcc"/><circle cx="543" cy="400" r="7" class="dot-vcc"/>
+    <circle cx="299" cy="439" r="7" class="dot-gnd"/><circle cx="543" cy="439" r="7" class="dot-gnd"/>
+    <circle cx="299" cy="478" r="7" class="dot-clock"/><circle cx="543" cy="478" r="7" class="dot-clock"/>
+    <circle cx="299" cy="517" r="7" class="dot-clock"/><circle cx="543" cy="517" r="7" class="dot-clock"/>
+    <circle cx="299" cy="556" r="7" class="dot-data"/><circle cx="543" cy="556" r="7" class="dot-data"/>
+    <circle cx="299" cy="595" r="7" class="dot-gnd"/><circle cx="543" cy="595" r="7" class="dot-gnd"/>
+    <circle cx="801" cy="283" r="7" class="dot-vcc"/><circle cx="1045" cy="283" r="7" class="dot-vcc"/>
+    <circle cx="801" cy="322" r="7" class="dot-gnd"/><circle cx="1045" cy="322" r="7" class="dot-gnd"/>
+    <circle cx="801" cy="361" r="7" class="dot-signal"/><circle cx="1045" cy="361" r="7" class="dot-signal"/>
+    <circle cx="801" cy="400" r="7" class="dot-clock"/><circle cx="1045" cy="400" r="7" class="dot-clock"/>
+    <circle cx="801" cy="439" r="7" class="dot-data"/><circle cx="1045" cy="439" r="7" class="dot-data"/>
+    <circle cx="801" cy="478" r="7" class="dot-data"/><circle cx="1045" cy="478" r="7" class="dot-data"/>
+  </g>
+
+  <!-- Wire colour legend -->
+  <rect x="1170" y="541" width="148" height="126" rx="8" fill="#ffffff" stroke="#8d969d" stroke-width="1.4"/>
+  <text x="1182" y="563" class="small" font-weight="700">WIRE COLOR CODE</text>
+  <path d="M1183 580 H1231" class="wire vcc"/><text x="1240" y="585" class="small">VCC</text>
+  <path d="M1183 598 H1231" class="wire gnd"/><text x="1240" y="603" class="small">GND</text>
+  <path d="M1183 616 H1231" class="wire clock"/><text x="1240" y="621" class="small">Clock</text>
+  <path d="M1183 634 H1231" class="wire data"/><text x="1240" y="639" class="small">Data</text>
+  <path d="M1183 652 H1231" class="wire signal"/><text x="1240" y="657" class="small">Signal</text>
+
+  <!-- Notes -->
+  <text x="672" y="696" text-anchor="middle" class="note">Pins are grouped for functional clarity. 3V3 and GND connections can be shared via breadboard power rails.</text>
+  <text x="672" y="717" text-anchor="middle" class="note">* Use 3.3V instead of VIN if your MicroSD module does not include an onboard 5V-to-3.3V regulator.</text>
+  <text x="672" y="738" text-anchor="middle" class="small" fill="#59636c">Suggested wiring, not verified against the original build.</text>
+</svg>

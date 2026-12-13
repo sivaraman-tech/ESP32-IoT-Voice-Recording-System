@@ -14,7 +14,7 @@ I built this ESP32 hardware project in **March 2026**. It was designed as a touc
 
 ## Board wiring
 
-![ESP32 board wiring diagram](hardware/board-wiring.png)
+![ESP32 board wiring diagram](hardware/board-wiring.svg)
 
 The wiring diagram shows the intended firmware pin mapping. Check the actual module pinout and supply-voltage requirements before powering the circuit.
 
